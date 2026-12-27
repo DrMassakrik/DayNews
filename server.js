@@ -5,9 +5,11 @@ import { routes, notFound } from './lib/routes.js';
 import { adminRoutes } from './lib/admin.js';
 import { errorPage } from './lib/views.js';
 import { startIngestLoop } from './lib/ingest.js';
+import { bootstrapAdmin } from './lib/auth.js';
 import { runScheduler } from './lib/articles.js';
 
 migrate();
+bootstrapAdmin();
 const all = [...adminRoutes(), ...routes];
 
 export async function handle(req, res) {
